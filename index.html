@@ -20,12 +20,15 @@ button { border: 1px solid #b18d59; background: #604829; color: #fff4d7; cursor:
 input { display: block; width: 100%; margin-bottom: 16px; color: #f2e5c9; background: #1a1610; border: 1px solid #766447; padding: 8px 12px; font: inherit }
 input:focus-visible { outline: 2px solid #ffd88d; outline-offset: 2px }
 button:disabled { opacity: .65 }
+.share-tools { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 }
+.share-tools[hidden] { display: none }
+.share-tools button { background: transparent; font-size: 14px; padding: 6px 12px }
 button:hover { background: #775932 }
 button:focus-visible { outline: 2px solid #ffd88d; outline-offset: 4px }
 progress { width: 100%; accent-color: #c3a06d }
 </style>
 <script defer src="index.js?v=ai1"></script>
-<script defer src="launch.js?v=ai1"></script>
+<script defer src="launch.js?v=share1"></script>
 </head>
 <body>
 <canvas id="game" aria-label="借名游戏画面" tabindex="0"></canvas>
@@ -35,9 +38,16 @@ progress { width: 100%; accent-color: #c3a06d }
 <p class="hint">网页版 · 2026 年 12 月 5 日内测内容</p>
 <p>WASD 移动　鼠标观察　E 交互　Esc 释放鼠标</p>
 <p class="hint">建议在电脑上试玩。首次加载约 453 MB。</p>
+<div id="manual-ai">
 <label class="access" for="ai-code">AI 访问码</label>
 <input id="ai-code" type="password" autocomplete="off" placeholder="留空即可离线试玩" maxlength="64">
+</div>
+<p id="invited" class="hint" hidden>你已通过 AI 邀请链接进入。开始试玩时会连接角色对话服务。</p>
 <button id="start" type="button">开始试玩</button>
+<div id="share-tools" class="share-tools" hidden>
+<button id="copy-invite" type="button">复制 AI 试玩链接</button>
+<button id="offline-start" type="button">离线开始</button>
+</div>
 <progress id="progress" hidden aria-label="加载游戏"></progress>
 <p id="status" class="hint" role="status"></p>
 </main>
