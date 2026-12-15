@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; connect-src 'self'; worker-src blob: 'self'; img-src 'self' blob: data:; media-src 'self' blob:; base-uri 'none'">
+<title>借名 · 网页试玩</title>
+<style>
+* { box-sizing: border-box }
+body { margin: 0; color: #e1d6ba; background: #10100d; font: 16px/1.7 "Microsoft YaHei", sans-serif }
+canvas { display: block; width: 100vw; height: 100dvh; outline: none }
+section { position: fixed; inset: 0; display: grid; place-items: center; padding: 28px; background: radial-gradient(ellipse at 50% 56%, #372a1a, #100f0c 66%) }
+section[hidden], progress[hidden], button[hidden] { display: none }
+main { width: min(440px, 100%); padding-block: 36px; border-block: 1px solid #766447 }
+h1 { font: 64px/1.2 "Songti SC", SimSun, serif; letter-spacing: .22em; margin: 0 0 18px }
+p { margin: 12px 0 }
+.hint { color: #c2b393; font-size: 14px }
+button { border: 1px solid #b18d59; background: #604829; color: #fff4d7; cursor: pointer; padding: 9px 24px; font: inherit }
+button:hover { background: #775932 }
+button:focus-visible { outline: 2px solid #ffd88d; outline-offset: 4px }
+progress { width: 100%; accent-color: #c3a06d }
+</style>
+<script defer src="index.js"></script>
+<script defer src="launch.js"></script>
+</head>
+<body>
+<canvas id="game" aria-label="借名游戏画面" tabindex="0"></canvas>
+<section id="cover">
+<main>
+<h1>借名</h1>
+<p class="hint">网页版 · 2026 年 12 月 5 日内测内容</p>
+<p>WASD 移动　鼠标观察　E 交互　Esc 释放鼠标</p>
+<p class="hint">建议在电脑上试玩。首次加载约 453 MB，联网对话在本试玩中关闭。</p>
+<button id="start" type="button">开始试玩</button>
+<progress id="progress" hidden aria-label="加载游戏"></progress>
+<p id="status" class="hint" role="status"></p>
+</main>
+</section>
+</body>
+</html>
